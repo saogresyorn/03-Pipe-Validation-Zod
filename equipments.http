@@ -1,0 +1,45 @@
+@host = http://localhost:3000/v1
+
+### ดูรายการทั้งหมด (หน้า 1 หน้าละ 5) -> คาดหวัง 200
+GET {{host}}/equipments?page=1&limit=5
+
+### กรองด้วย type และ status พร้อมกัน -> คาดหวัง 200
+GET {{host}}/equipments?type=laptop&status=available
+
+### ค้นหาจากชื่ออุปกรณ์ (ไม่สนตัวพิมพ์ใหญ่-เล็ก) -> คาดหวัง 200
+GET {{host}}/equipments/search?q=camera
+
+### ดูอุปกรณ์รายตัว -> คาดหวัง 200
+GET {{host}}/equipments/1
+
+### สร้างอุปกรณ์ใหม่ -> คาดหวัง 201
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "Oscilloscope Tektronix TBS1052C",
+  "type": "sensor",
+  "status": "available",
+  "pricePerDay": 300,
+  "year": 2567
+}
+
+### แก้ไขสถานะอุปกรณ์ -> คาดหวัง 200
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{
+  "status": "borrowed"
+}
+
+### ลบอุปกรณ์ -> คาดหวัง 204
+DELETE {{host}}/equipments/10
+
+### [ข้อมูลผิด 1] type ไม่อยู่ในรายการที่กำหนด -> คาดหวัง 400
+GET {{host}}/equipments?type=drone
+
+### [ข้อมูลผิด 2] status ไม่อยู่ในรายการที่กำหนด -> คาดหวัง 400
+GET {{host}}/equipments?status=lost
+
+### ไม่พบอุปกรณ์ -> คาดหวัง 404
+GET {{host}}/equipments/999

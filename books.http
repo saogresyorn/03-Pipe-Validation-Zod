@@ -1,0 +1,45 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้าแรก หน้าละ 3 รายการ -> คาดหวัง 200
+GET {{host}}/books?page=1&limit=3
+
+### กรองตามหมวดหมู่ -> คาดหวัง 200
+GET {{host}}/books?category=programming
+
+### ค้นหาจากคำสำคัญ -> คาดหวัง 200
+GET {{host}}/books/search?q=ฐานข้อมูล
+
+### อ่านรายตัว -> คาดหวัง 200
+GET {{host}}/books/3
+
+### สร้างรายการใหม่ -> คาดหวัง 201
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "วิศวกรรมซอฟต์แวร์",
+  "author": "สิรินทร์ ใจงาม",
+  "category": "programming",
+  "price": 440,
+  "year": 2567
+}
+
+### แก้ราคาหนังสือเล่มที่ 3 -> คาดหวัง 200
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{
+  "price": 350
+}
+
+### ลบหนังสือเล่มที่ 11 -> คาดหวัง 204
+DELETE {{host}}/books/11
+
+### [ข้อมูลผิด 1] page ไม่ถูกต้อง -> คาดหวัง 400
+GET {{host}}/books?page=0
+
+### [ข้อมูลผิด 2] id ไม่ใช่ตัวเลข -> คาดหวัง 400
+GET {{host}}/books/abc
+
+### ไม่พบรายการ -> คาดหวัง 404
+GET {{host}}/books/99

@@ -1,0 +1,45 @@
+@host = http://localhost:3000/v1
+
+### ดูรายการทั้งหมด -> คาดหวัง 200
+GET {{host}}/menus?page=1&limit=10
+
+### กรองด้วย shop และ maxPrice พร้อมกัน -> คาดหวัง 200
+GET {{host}}/menus?shop=ร้านป้าศรีตามสั่ง&maxPrice=50
+
+### ค้นหาจากชื่ออาหารและชื่อร้าน -> คาดหวัง 200
+GET {{host}}/menus/search?q=ก๋วยเตี๋ยว
+
+### ดูรายการอาหารรายตัว -> คาดหวัง 200
+GET {{host}}/menus/1
+
+### สร้างเมนูใหม่ -> คาดหวัง 201
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวมันไก่ต้ม",
+  "shop": "ร้านป้าศรีตามสั่ง",
+  "category": "rice",
+  "price": 50,
+  "spicyLevel": 0
+}
+
+### แก้ไขราคาเมนู -> คาดหวัง 200
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{
+  "price": 60
+}
+
+### ลบเมนู -> คาดหวัง 204
+DELETE {{host}}/menus/10
+
+### [ข้อมูลผิด 1] maxPrice ติดลบ -> คาดหวัง 400
+GET {{host}}/menus?maxPrice=-10
+
+### [ข้อมูลผิด 2] maxPrice ไม่ใช่จำนวนเต็ม -> คาดหวัง 400
+GET {{host}}/menus?maxPrice=abc
+
+### ไม่พบเมนู -> คาดหวัง 404
+GET {{host}}/menus/999
